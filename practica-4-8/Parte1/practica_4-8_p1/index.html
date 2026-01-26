@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <!-- =========================================
+       PARTE 1 - DISEÑO GENERAL
+       - charset: permite tildes/ñ
+       - viewport: necesario para responsive
+       ========================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CineScope — Catálogo de Películas</title>
+
+  <!-- Bootstrap CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons (para iconos) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- CSS propio (obligatorio) -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR (PARTE 1)
+       - Tiene título/logo, enlaces y dropdown
+       - En Parte 2 añadimos enlaces a “Contacto” y “Servicios”
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+    <div class="container">
+
+      <!-- Logo / título -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+        <span class="brand-logo">🎬</span>
+        <span class="fw-semibold">CineScope</span>
+      </a>
+
+      <!-- Botón hamburguesa (móvil) -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu"
+        aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Enlaces del menú -->
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="#inicio">Inicio</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#tabla">Tabla</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#galeria">Galería</a>
+          </li>
+
+          <!-- Dropdown obligatorio -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Géneros
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="#cards">Acción</a></li>
+              <li><a class="dropdown-item" href="#cards">Ciencia ficción</a></li>
+              <li><a class="dropdown-item" href="#cards">Drama</a></li>
+            </ul>
+          </li>
+
+          <!-- PARTE 2: link directo al formulario (que está en una columna) -->
+          <li class="nav-item">
+            <a class="nav-link" href="#contacto">Contacto</a>
+          </li>
+
+          <!-- PARTE 2: link al bloque final de 3 columnas -->
+          <li class="nav-item">
+            <a class="nav-link" href="#servicios">Servicios</a>
+          </li>
+          <!--Boton modo oscuro-->
+          <li class="nav-item ms-lg-3">
+            <button id="btnModo" class="btn btn-outline-light btn-sm">
+              Modo Oscuro
+            </button>
+          </li>
+
+
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO (PARTE 1)
+       ============================================================ -->
+  <header id="inicio" class="hero py-5">
+    <div class="container">
+
+      <!-- Breadcrumbs (extra) -->
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom">
+          <li class="breadcrumb-item"><a href="#inicio">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Parte 2</li>
+        </ol>
+      </nav>
+
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <h1 class="display-5 fw-bold mb-3">Catálogo de películas populares</h1>
+          <p class="lead mb-3">Disfruta tu estancia en la página</p>
+
+          <!-- Badges (extra) -->
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge text-bg-primary">Estrenos</span>
+            <span class="badge text-bg-success">Top 10</span>
+            <span class="badge text-bg-warning">Recomendadas</span>
+          </div>
+
+          <!-- Tooltip (extra) -->
+          <p class="small mt-3 mb-0">
+            <span class="tip" data-bs-toggle="tooltip" data-bs-title="Esto es un tooltip de Bootstrap.">
+              tooltip aquí
+            </span>
+          </p>
+        </div>
+
+        <div class="col-lg-5">
+
+          <!-- Alert (extra) -->
+          <div class="alert alert-custom d-flex gap-2 align-items-start" role="alert">
+            <i class="bi bi-info-circle-fill fs-5"></i>
+            <div>
+              <strong>Nota:</strong> Práctica 4.6
+            </div>
+          </div>
+
+          <!-- List group (extra) -->
+          <div class="card card-elevated">
+            <div class="card-body">
+              <h2 class="h5 mb-3">Accesos rápidos</h2>
+              <div class="list-group">
+                <a href="#tabla" class="list-group-item list-group-item-action">Ver tabla de películas</a>
+                <a href="#galeria" class="list-group-item list-group-item-action">Ver galería (carrusel)</a>
+                <a href="#cards" class="list-group-item list-group-item-action">Recomendaciones (cards)</a>
+                <!-- PARTE 2: acceso rápido al formulario -->
+                <a href="#contacto" class="list-group-item list-group-item-action">Formulario (Contacto)</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ============================================================
+       PARTE 2 (1): CONTENEDOR EN 1 / 2 / 3 COLUMNAS (RESPONSIVE)
+       Requisito:
+       - XS/SM: 1 columna
+       - MD/LG: 2 columnas
+       - XL: 3 columnas (aparece sidebar solo XL)
+       ============================================================ -->
+  <main class="container my-5">
+
+    <!-- row = fila de Bootstrap
+         g-4 = separación entre columnas -->
+    <div class="row g-4">
+
+      <!-- ==========================================================
+           COLUMNA PRINCIPAL (CONTENIDO)
+           - col-12: 1 columna en móvil (ocupa todo)
+           - col-md-8: 2 columnas en MD/LG (esta ocupa 8/12)
+           - col-xl-6: 3 columnas en XL (esta ocupa 6/12)
+           ========================================================== -->
+      <div class="col-12 col-md-8 col-xl-6">
+
+        <!-- =======================
+             TABLA (Parte 1) - sigue igual
+             ======================= -->
+        <section id="tabla" class="mb-5">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <h2 class="h3 mb-0">Top 10 Películas</h2>
+            <span class="badge rounded-pill text-bg-dark">Tabla</span>
+          </div>
+
+          <div class="table-responsive mt-3">
+            <table class="table table-striped table-hover align-middle">
+              <thead class="table-dark">
+                <tr>
+                  <th>#</th>
+                  <th>Título</th>
+                  <th>Año</th>
+                  <th>Género</th>
+                  <th>Valoración</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>El Padrino</td>
+                  <td>1972</td>
+                  <td>Drama</td>
+                  <td>9.2</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Interestelar</td>
+                  <td>2014</td>
+                  <td>Ciencia ficción</td>
+                  <td>8.7</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>El Caballero Oscuro</td>
+                  <td>2008</td>
+                  <td>Acción</td>
+                  <td>9.0</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Pulp Fiction</td>
+                  <td>1994</td>
+                  <td>Crimen</td>
+                  <td>8.9</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>Parásitos</td>
+                  <td>2019</td>
+                  <td>Thriller</td>
+                  <td>8.5</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td>Blade Runner 2049</td>
+                  <td>2017</td>
+                  <td>Sci-fi</td>
+                  <td>8.0</td>
+                </tr>
+                <tr>
+                  <td>7</td>
+                  <td>La La Land</td>
+                  <td>2016</td>
+                  <td>Musical</td>
+                  <td>8.0</td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td>Matrix</td>
+                  <td>1999</td>
+                  <td>Ciencia ficción</td>
+                  <td>8.7</td>
+                </tr>
+                <tr>
+                  <td>9</td>
+                  <td>Whiplash</td>
+                  <td>2014</td>
+                  <td>Drama</td>
+                  <td>8.5</td>
+                </tr>
+                <tr>
+                  <td>10</td>
+                  <td>Mad Max: Fury Road</td>
+                  <td>2015</td>
+                  <td>Acción</td>
+                  <td>8.1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- =======================
+             CARRUSEL (Parte 1) - sigue igual
+             ======================= -->
+        <section id="galeria" class="mb-5">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <h2 class="h3 mb-0">Galería de pósters (carrusel)</h2>
+            <span class="badge rounded-pill text-bg-dark">Carrusel</span>
+          </div>
+
+          <div id="carouselPosters" class="carousel slide mt-3 carousel-custom" data-bs-ride="carousel">
+
+            <!-- Indicadores -->
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#carouselPosters" data-bs-slide-to="0" class="active"
+                aria-current="true"></button>
+              <button type="button" data-bs-target="#carouselPosters" data-bs-slide-to="1"></button>
+              <button type="button" data-bs-target="#carouselPosters" data-bs-slide-to="2"></button>
+            </div>
+
+            <!-- Imágenes -->
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="https://picsum.photos/seed/poster1/1200/500" class="d-block w-100" alt="Poster 1">
+                <div class="carousel-caption d-none d-md-block">
+                  <h5>Acción</h5>
+                  <p>Películas con ritmo y aventura.</p>
+                </div>
+              </div>
+
+              <div class="carousel-item">
+                <img src="https://picsum.photos/seed/poster2/1200/500" class="d-block w-100" alt="Poster 2">
+                <div class="carousel-caption d-none d-md-block">
+                  <h5>Ciencia ficción</h5>
+                  <p>Historias futuristas y tecnología.</p>
+                </div>
+              </div>
+
+              <div class="carousel-item">
+                <img src="https://picsum.photos/seed/poster3/1200/500" class="d-block w-100" alt="Poster 3">
+                <div class="carousel-caption d-none d-md-block">
+                  <h5>Drama</h5>
+                  <p>Emociones, personajes y conflictos.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controles -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselPosters" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Anterior</span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselPosters" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Siguiente</span>
+            </button>
+
+          </div>
+        </section>
+
+        <!-- Cards (Parte 1) - siguen igual -->
+        <section id="cards" class="mb-5">
+          <h2 class="h3 mb-3">Recomendaciones</h2>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card card-elevated h-100">
+                <img src="https://picsum.photos/seed/card1/600/350" class="card-img-top" alt="Card 1">
+                <div class="card-body">
+                  <h3 class="h5">Clásicos imprescindibles</h3>
+                  <p class="card-text">Películas que marcaron la historia del cine.</p>
+                  <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalInfo">
+                    Ver más
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card card-elevated h-100">
+                <img src="https://picsum.photos/seed/card2/600/350" class="card-img-top" alt="Card 2">
+                <div class="card-body">
+                  <h3 class="h5">Sci-fi para pensar</h3>
+                  <p class="card-text">Ideas futuristas y dilemas tecnológicos.</p>
+                  <span class="badge text-bg-success">TOP</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card card-elevated h-100">
+                <img src="https://picsum.photos/seed/card3/600/350" class="card-img-top" alt="Card 3">
+                <div class="card-body">
+                  <h3 class="h5">Drama premiado</h3>
+                  <p class="card-text">Historias intensas y actuaciones memorables.</p>
+                  <span class="badge text-bg-warning">Recomendada</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ==========================================================
+           COLUMNA DEL FORMULARIO (PARTE 2 - requisito 3)
+           - En móvil: baja debajo (col-12)
+           - En MD/LG: es la segunda columna (col-md-4)
+           - En XL: ocupa 3/12 (col-xl-3)
+           ========================================================== -->
+      <div class="col-12 col-md-4 col-xl-3">
+
+        <!-- ID para navegar desde el navbar -->
+        <section id="contacto" class="card card-elevated">
+          <div class="card-body">
+
+            <h2 class="h5 mb-3">Formulario</h2>
+
+            <!-- IMPORTANTE:
+                 Cada campo tiene:
+                 - label con for=""
+                 - input con id=""
+                 Eso cumple la parte de accesibilidad y el enunciado -->
+            <form>
+
+              <!-- (1) input text -->
+              <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" id="nombre" class="form-control" placeholder="Tu nombre">
+              </div>
+
+              <!-- (2) input email -->
+              <div class="mb-3">
+                <label for="email" class="form-label">Correo</label>
+                <input type="email" id="email" class="form-control" placeholder="correo@ejemplo.com">
+              </div>
+
+              <!-- (3) input password -->
+              <div class="mb-3">
+                <label for="pass" class="form-label">Contraseña</label>
+                <input type="password" id="pass" class="form-control" placeholder="••••••••">
+              </div>
+
+              <!-- (4) select -->
+              <div class="mb-3">
+                <label for="generoFav" class="form-label">Género favorito</label>
+                <select id="generoFav" class="form-select">
+                  <option value="accion">Acción</option>
+                  <option value="scifi">Ciencia ficción</option>
+                  <option value="drama">Drama</option>
+                  <option value="comedia">Comedia</option>
+                </select>
+              </div>
+
+              <!-- (5) radios -->
+              <fieldset class="mb-3">
+                <legend class="form-label mb-2">Frecuencia de cine</legend>
+
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="frecuencia" id="freq1" checked>
+                  <label class="form-check-label" for="freq1">Cada semana</label>
+                </div>
+
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="frecuencia" id="freq2">
+                  <label class="form-check-label" for="freq2">1 vez al mes</label>
+                </div>
+              </fieldset>
+
+              <!-- (6) checkbox -->
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="news">
+                <label class="form-check-label" for="news">
+                  Quiero recibir novedades
+                </label>
+              </div>
+
+              <!-- (7) textarea -->
+              <div class="mb-3">
+                <label for="mensaje" class="form-label">Mensaje</label>
+                <textarea id="mensaje" class="form-control" rows="3" placeholder="Escribe aquí..."></textarea>
+              </div>
+
+              <!-- Botón de envío -->
+              <button type="submit" class="btn btn-primary w-100">
+                Enviar
+              </button>
+
+              <!-- Botón limpiar formulario -->
+                <button type="button" id="btnLimpiar" class="btn btn-outline-secondary w-100 mt-2">
+                  Limpiar formulario
+                </button>
+
+
+            </form>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ==========================================================
+           SIDEBAR SOLO XL (PARTE 2 - requisito 1)
+           - d-none: oculto en todos los tamaños
+           - d-xl-block: visible SOLO en XL
+           - col-xl-3: ocupa 3/12 en XL
+           ========================================================== -->
+      <aside class="d-none d-xl-block col-xl-3">
+        <div class="card card-elevated h-100">
+          <div class="card-body">
+            <h2 class="h6 mb-3">Sidebar (solo XL)</h2>
+            <p class="small text-muted mb-3">
+              Esta columna extra solo aparece en pantallas extra grandes.
+            </p>
+
+            <!-- Contenido secundario -->
+            <div class="list-group">
+              <a href="#tabla" class="list-group-item list-group-item-action">Ir a la tabla</a>
+              <a href="#galeria" class="list-group-item list-group-item-action">Ir al carrusel</a>
+              <a href="#cards" class="list-group-item list-group-item-action">Ir a recomendaciones</a>
+              <a href="#servicios" class="list-group-item list-group-item-action">Ir a servicios</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       PARTE 2 (2): SECCIÓN FINAL DE 3 COLUMNAS
+       Requisitos:
+       - 3 columnas: Servicios / Características / Funcionalidades
+       - Cada una con: icono + título + descripción
+       - En móvil se apilan automáticamente
+       ============================================================ -->
+  <section id="servicios" class="container my-5">
+    <h2 class="h3 text-center mb-4">¿Qué ofrece CineScope?</h2>
+
+    <div class="row g-4 text-center">
+
+      <!-- Columna 1 -->
+      <div class="col-12 col-md-4">
+        <i class="bi bi-camera-reels fs-1"></i>
+        <h3 class="h5 mt-3">Servicios</h3>
+        <p class="mb-0">Recomendaciones de películas y selección por género.</p>
+      </div>
+
+      <!-- Columna 2 -->
+      <div class="col-12 col-md-4">
+        <i class="bi bi-stars fs-1"></i>
+        <h3 class="h5 mt-3">Características</h3>
+        <p class="mb-0">Diseño limpio, componentes Bootstrap y estilo coherente.</p>
+      </div>
+
+      <!-- Columna 3 -->
+      <div class="col-12 col-md-4">
+        <i class="bi bi-phone fs-1"></i>
+        <h3 class="h5 mt-3">Funcionalidades</h3>
+        <p class="mb-0">Web responsive: se adapta a móvil, tablet, PC y XL.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER (Parte 1) - se mantiene
+       ============================================================ -->
+  <footer class="footer bg-dark text-light pt-4 pb-3">
+    <div class="container">
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <h3 class="h5 mb-2">CineScope</h3>
+          <p class="text-light-emphasis mb-1">Autor: Anthony Joel Prado Castro</p>
+          <p class="text-light-emphasis mb-0">Curso: DAM2</p>
+        </div>
+
+        <div class="col-md-6">
+          <h3 class="h6 mb-2">Redes</h3>
+          <div class="d-flex gap-3 fs-4">
+            <a class="social-link" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a class="social-link" href="#" aria-label="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+            <a class="social-link" href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="border-secondary my-3">
+      <small class="text-light-emphasis">© 2026 · Práctica 4.6</small>
+    </div>
+  </footer>
+
+  <!-- MODAL (extra) - se mantiene -->
+  <div class="modal fade" id="modalInfo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-custom">
+        <div class="modal-header">
+          <h5 class="modal-title">Más información</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          Componente extra
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <!-- =========================
+     TOAST (notificación no intrusiva)
+     ========================= -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+  <div id="toastLimpiar" class="toast align-items-center text-bg-dark border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body">
+        🧹 El formulario se ha limpiado correctamente.
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- =========================
+     TOAST ÉXITO ENVÍO FORMULARIO P4
+     ========================= -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+  <div id="toastExito" class="toast align-items-center text-bg-success border-0"
+       role="alert"
+       data-bs-delay="4000">
+    <div class="d-flex">
+      <div class="toast-body">
+        ✅ El formulario se ha enviado correctamente.
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto"
+              data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+
+</div>
+
+
+
+
+  
+
+  <!-- Bootstrap JS (dropdown, modal, carousel, tooltip) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Activar tooltips -->
+  <script>
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el));
+  </script>
+
+<script>
+  const btnModo = document.getElementById("btnModo");
+  const body = document.body;
+
+  // Cargar preferencia guardada
+  if (localStorage.getItem("modo") === "oscuro") {
+    activarModoOscuro();
+  }
+
+  btnModo.addEventListener("click", () => {
+    if (body.classList.contains("dark-mode")) {
+      activarModoClaro();
+      localStorage.setItem("modo", "claro");
+    } else {
+      activarModoOscuro();
+      localStorage.setItem("modo", "oscuro");
+    }
+  });
+
+  function activarModoOscuro() {
+    body.classList.add("dark-mode");
+    btnModo.textContent = "Modo Claro";
+    btnModo.classList.remove("btn-outline-light");
+    btnModo.classList.add("btn-outline-warning");
+  }
+
+  function activarModoClaro() {
+    body.classList.remove("dark-mode");
+    btnModo.textContent = "Modo Oscuro";
+    btnModo.classList.remove("btn-outline-warning");
+    btnModo.classList.add("btn-outline-light");
+  }
+</script>
+
+<script>
+  // ===============================
+  // PRÁCTICA 4.8 - LIMPIAR FORMULARIO
+  // ===============================
+
+  const btnLimpiar = document.getElementById("btnLimpiar");
+  const formulario = document.querySelector("#contacto form");
+  const toastElement = document.getElementById("toastLimpiar");
+  const toast = new bootstrap.Toast(toastElement);
+
+  btnLimpiar.addEventListener("click", () => {
+    // Limpia todos los campos del formulario
+    formulario.reset();
+
+    // Muestra la notificación (Toast)
+    toast.show();
+  });
+</script>
+
+<!-- Validaciones parte 3  -->
+<script>
+  const form = document.querySelector("#contacto form");
+  const inputNombre = document.getElementById("nombre");
+  const checkboxNews = document.getElementById("news");
+
+  const toastExitoEl = document.getElementById("toastExito");
+  const toastExito = new bootstrap.Toast(toastExitoEl);
+
+  form.addEventListener("submit", function (event) {
+
+    // VALIDACIÓN 1: Nombre solo letras
+    const nombreRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
+    if (!nombreRegex.test(inputNombre.value)) {
+      alert("El nombre no puede contener números ni caracteres especiales.");
+      event.preventDefault();
+      return;
+    }
+
+    // VALIDACIÓN 3: Checkbox obligatorio
+    if (!checkboxNews.checked) {
+      alert("Debes aceptar recibir novedades.");
+      event.preventDefault();
+      return;
+    }
+
+    // ===============================
+    // TODO CORRECTO → TOAST 4 SEGUNDOS
+    // ===============================
+    event.preventDefault(); // evitamos recarga
+    toastExito.show();
+
+    // opcional: limpiar formulario tras mostrar mensaje
+    form.reset();
+  });
+</script>
+
+
+
+
+</body>
+
+</html>
